@@ -5,6 +5,8 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
 import java.io.PrintWriter;
 
@@ -45,7 +47,9 @@ public class LoginServlet extends HttpServlet {
             out.println("<body>");
 
             if (user != null) {
-                out.println("<h2>Welcome, " + user.getUsername() + "</h2>");
+            	HttpSession session = request.getSession();
+                session.setAttribute("user", user);
+                response.sendRedirect("welcome.jsp");
                 
             } else {
                 out.println("<h2 style='color:red;'>invalid credentials</h2>");
